@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCorrectAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+    ✨ AI Grammar & Spelling Correction — Powered by Fine-Tuned T5
+</div>
+
+<!-- NAV -->
+<nav>
+    <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        AutoCorrect<em style="font-style:italic;color:var(--accent)">AI</em>
+    </a>
+
+    <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#compare">Why Us</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <button class="nav-cta">Get Started Free</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="hero-badge">
+        Fine-Tuned NLP Transformer
+    </div>
+
+    <h1>
+        Fix your writing to sound<br>
+        <em>Genuinely Polished</em>
+    </h1>
+
+    <p class="hero-sub">
+        Transform rough drafts into natural, polished writing.
+        Fix grammar, spelling, punctuation, and fluency instantly.
+    </p>
+</section>
+
+<!-- TOOL -->
+<div class="tool-wrapper">
+
+    <div class="tool-card">
+
+        <!-- TABS -->
+        <div class="tool-tabs">
+            <button class="tool-tab active">Grammar</button>
+            <button class="tool-tab">Spelling</button>
+            <button class="tool-tab">Punctuation</button>
+            <button class="tool-tab">Fluency</button>
+        </div>
+
+        <!-- EDITOR -->
+        <div class="editor-area">
+
+            <!-- INPUT -->
+            <div class="editor-pane">
+
+                <div class="pane-header">
+                    <span class="pane-label">Your Text</span>
+
+                    <div class="pane-actions">
+                        <button class="pane-btn" id="pasteBtn">📋 Paste</button>
+                        <button class="pane-btn" id="clearBtn">✕ Clear</button>
+                    </div>
+                </div>
+
+                <textarea
+                    id="inputText"
+                    placeholder="Type or paste your text here to correct it…"
+                ></textarea>
+
+            </div>
+
+            <!-- OUTPUT -->
+            <div class="editor-pane">
+
+                <div class="pane-header">
+
+                    <span class="pane-label">
+                        Corrected Output
+                    </span>
+
+                    <div class="pane-actions">
+                        <button class="copy-fab" id="copyBtn">
+                            📋 Copy
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="output-pane">
+
+                    <div class="output-placeholder" id="outputPlaceholder">
+                        Your corrected text will appear here…
+                    </div>
+
+                    <div class="output-text" id="outputText" style="display:none;"></div>
+
+                    <div id="serverCorrectedText" style="display:none;">
+                        {{ corrected_text }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="tool-footer">
+
+            <div class="footer-left">
+
+                <div class="options-group">
+                    <button class="option-chip active">✓ Spelling</button>
+                    <button class="option-chip active">✓ Grammar</button>
+                    <button class="option-chip">Punctuation</button>
+                    <button class="option-chip">Fluency</button>
+                </div>
+
+                <span class="char-display" id="charDisplay">
+                    0 / 5000
+                </span>
+
+            </div>
+
+            <button class="correct-btn" id="correctBtn">
+
+                <span class="btn-icon">✦</span>
+
+                <span class="btn-label">
+                    Correct Text
+                </span>
+
+                <div class="spinner" id="spinner"></div>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TRUST -->
+    <div class="trust-row">
+
+        <div class="trust-item">
+            ✓ Runs locally
+        </div>
+
+        <div class="trust-item">
+            ✓ Private & secure
+        </div>
+
+        <div class="trust-item">
+            ✓ Fine-tuned transformer
+        </div>
+
+        <div class="trust-item">
+            ✓ Fast correction
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+
+    <div class="section-label">
+        Why AutoCorrectAI
+    </div>
+
+    <h2 class="section-title">
+        Results you can
+        <em style="font-style:italic;color:var(--accent)">
+            trust
+        </em>
+    </h2>
+
+    <p class="section-sub">
+        Improve grammar, spelling, punctuation, and fluency with a fine-tuned transformer model.
+    </p>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">✍️</div>
+            <div class="feature-title">Natural Writing</div>
+            <p class="feature-desc">
+                Makes writing smoother and more readable while preserving your meaning.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-title">Fast Correction</div>
+            <p class="feature-desc">
+                Generate improved text in seconds using transformer inference.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-title">Private Processing</div>
+            <p class="feature-desc">
+                Runs completely on your local machine using Flask and PyTorch.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <div class="feature-title">Fine-Tuned T5 Model</div>
+            <p class="feature-desc">
+                Powered by a fine-tuned T5-small transformer model using Hugging Face Transformers and PyTorch.
+            </p>
+        </div>
+
+        <!-- NEW CARD 1 -->
+        <div class="feature-card">
+            <div class="feature-icon">🎛️</div>
+            <div class="feature-title">Multi-Mode Correction</div>
+            <p class="feature-desc">
+                Switch between Grammar, Spelling, Punctuation, and Fluency modes to target exactly what your writing needs.
+            </p>
+        </div>
+
+        <!-- NEW CARD 2 -->
+        <div class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <div class="feature-title">Smart Beam Search</div>
+            <p class="feature-desc">
+                Uses beam search decoding with repetition penalties to generate fluent, non-repetitive corrections every time.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+
+    <div class="faq-inner">
+
+        <div class="section-label">
+            FAQ
+        </div>
+
+        <h2 class="section-title">
+            Frequently asked questions
+        </h2>
+
+        <div class="faq-list">
+
+            <div class="faq-item">
+                <button class="faq-q">
+                    Is my text private?
+                    <span class="faq-chevron">▾</span>
+                </button>
+                <div class="faq-a">
+                    <p>
+                        100%. The fine-tuned T5 model runs locally using Hugging Face Transformers and PyTorch.
+                        Your text is never sent to any external server.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NEW FAQ 1 -->
+            <div class="faq-item">
+                <button class="faq-q">
+                    How long can my input text be?
+                    <span class="faq-chevron">▾</span>
+                </button>
+                <div class="faq-a">
+                    <p>
+                        The editor supports up to 5,000 characters per correction request. For longer documents,
+                        simply split your text into smaller sections and correct them one at a time. The character
+                        counter at the bottom of the editor keeps track of your current length.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NEW FAQ 2 -->
+            <div class="faq-item">
+                <button class="faq-q">
+                    What do the different correction modes do?
+                    <span class="faq-chevron">▾</span>
+                </button>
+                <div class="faq-a">
+                    <p>
+                        AutoCorrectAI offers four modes: <strong>Grammar</strong> fixes subject-verb agreement and sentence structure,
+                        <strong>Spelling</strong> corrects misspelled words, <strong>Punctuation</strong> adds or fixes commas, periods,
+                        and apostrophes, and <strong>Fluency</strong> rewrites sentences to sound more natural and professional.
+                        You can enable multiple modes at once using the option chips in the toolbar.
+                    </p>
+                </div>
+            </div>
+
+            <!-- NEW FAQ 3 -->
+            <div class="faq-item">
+                <button class="faq-q">
+                    Does AutoCorrectAI work without an internet connection?
+                    <span class="faq-chevron">▾</span>
+                </button>
+                <div class="faq-a">
+                    <p>
+                        Yes — once you have installed the dependencies and downloaded the model weights, AutoCorrectAI
+                        runs entirely offline. The Flask server and the T5 model both operate on your local machine,
+                        so no internet connection is required after the initial setup.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-logo">
+        AutoCorrect<em style="font-style:italic;color:var(--accent-mid)">AI</em>
+    </div>
+
+    <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+    </div>
+
+    <span>
+        © 2026 AutoCorrectAI. Built with Flask, PyTorch, and Hugging Face Transformers.
+    </span>
+
+</footer>
+
+<script>
+
+// CHAR COUNT
+const textarea = document.getElementById('inputText');
+const charDisplay = document.getElementById('charDisplay');
+
+textarea.addEventListener('input', () => {
+
+    const len = textarea.value.length;
+
+    charDisplay.textContent = `${len} / 5000`;
+
+});
+
+// CLEAR
+document.getElementById('clearBtn').addEventListener('click', () => {
+
+    textarea.value = '';
+
+    charDisplay.textContent = '0 / 5000';
+
+});
+
+// COPY
+document.getElementById('copyBtn').addEventListener('click', () => {
+
+    navigator.clipboard.writeText(
+        document.getElementById('outputText').textContent
+    );
+
+});
+
+// CORRECT BUTTON
+const correctBtn = document.getElementById('correctBtn');
+
+correctBtn.addEventListener('click', async () => {
+
+    const text = textarea.value.trim();
+
+    if (!text) return;
+
+    const spinner = document.getElementById('spinner');
+
+    spinner.style.display = 'block';
+
+    try {
+
+        const response = await fetch('/', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+
+            body: 'text=' + encodeURIComponent(text)
+
+        });
+
+        const html = await response.text();
+
+        const parser = new DOMParser();
+
+        const doc = parser.parseFromString(html, 'text/html');
+
+        const result = doc.querySelector('#serverCorrectedText');
+
+        const corrected = result
+            ? result.textContent.trim()
+            : 'Error generating correction.';
+
+        document.getElementById('outputPlaceholder').style.display = 'none';
+
+        const outputText = document.getElementById('outputText');
+
+        outputText.style.display = 'block';
+
+        outputText.textContent = corrected;
+
+        document.getElementById('copyBtn').classList.add('visible');
+
+    }
+
+    catch {
+
+        document.getElementById('outputText').style.display = 'block';
+
+        document.getElementById('outputText').textContent =
+            'Model unavailable.';
+
+    }
+
+    spinner.style.display = 'none';
+
+});
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+        btn.parentElement.classList.toggle('open');
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
